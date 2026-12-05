@@ -17,7 +17,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build Reborn Defender
-        run: msbuild RebornDefender.csproj /p:Configuration=Release "/p:Platform=Any CPU"
+        run: msbuild RebornDefender.csproj /p:Configuration=Release /p:Platform=AnyCPU
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
