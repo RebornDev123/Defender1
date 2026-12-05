@@ -1,0 +1,28 @@
+name: Build Reborn Defender
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Reborn Defender
+        run: msbuild RebornDefender.csproj /p:Configuration=Release "/p:Platform=Any CPU"
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: RebornDefender-EXE
+          path: bin/Release/RebornDefender.exe
+          if-no-files-found: error
+          
